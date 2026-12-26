@@ -72,7 +72,7 @@ main() {
   # 1. synchub, targets.d, unidades de synchub y regla udev
   assert_tar_entry "$tar_listing" "-rwxr-xr-x" "root/root" "usr/bin/synchub"
   bash -n "$pkg_root/usr/bin/synchub" || fail "/usr/bin/synchub falló bash -n"
-  if awk '/^cmd_add\(\)/,/^}/' "$pkg_root/usr/bin/synchub" | grep -q 'ln -sfn'; then
+  if grep -q 'ln -sfn' < <(awk '/^cmd_add\(\)/,/^}/' "$pkg_root/usr/bin/synchub"); then
     fail "/usr/bin/synchub todavía enlaza homes o /etc/skel en cmd_add"
   fi
   local target unit
