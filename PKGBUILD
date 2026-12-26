@@ -1,13 +1,13 @@
 pkgname=synchub
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
-_commit='201b126d6b0494ebd597de2f91135a230daaae9c'
+_commit='26762352d504a9214265b62ab38887d37d27d061'
 pkgdesc='Declarative synchronization suite with systemd units, Btrfs udev attach, and shared rclone mount'
 arch=('any')
 url='https://github.com/haku-os/aur-synchub'
 license=('MIT')
 options=('!debug')
-depends=('bash' 'rclone' 'rsync' 'acl' 'fuse3' 'systemd' 'inotify-tools')
+depends=('bash' 'rclone' 'rsync' 'acl' 'fuse3' 'systemd' 'inotify-tools' 'python')
 optdepends=('btrfs-progs: snapshots CoW locales en ALMACEN_BTRFS')
 install='synchub.install'
 backup=(
@@ -32,7 +32,7 @@ source=(
   'rclone-gdrive-mount.service'
 )
 sha256sums=(
-  '29007c6b66dc66c258595a204cfd11bafefd7e1265d1393a366b23a43ed3d71e'
+  '3948c9fa962a39a443b9771baaca23f8109c01991a4f98dd42c46b27acd71e86'
   '2cf76489c0fc203c36e34cdefd9b0b5d7968011f29e0f73a74ab72a11a6db30f'
   'dcc15b71ef34cc21f1d1bb094598c45c7ac7dfad45746a7fa2928a2d7bc0d122'
   '1da0aace37c1490e5101e81ef56c7adc023e9f63baf80fbeb0cfcb86c07afafd'
