@@ -1,6 +1,6 @@
 pkgname=synchub
 pkgver=0.1.0
-pkgrel=2
+pkgrel=3
 _commit='2b91de6efccc903d9203eddf2327f74a3632fbc1'
 pkgdesc='Declarative synchronization suite with systemd units, Btrfs udev attach, and shared rclone mount'
 arch=('any')

@@ -1,7 +1,7 @@
 pkgbase = synchub
 	pkgdesc = Declarative synchronization suite with systemd units, Btrfs udev attach, and shared rclone mount
 	pkgver = 0.1.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/haku-os/aur-synchub
 	install = synchub.install
 	arch = any
