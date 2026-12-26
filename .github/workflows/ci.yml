@@ -1,0 +1,38 @@
+name: ci
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base-devel
+    steps:
+      - name: Install tools
+        run: |
+          set -Eeuo pipefail
+          pacman -Syu --noconfirm --needed git shellcheck
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate PKGBUILD, .SRCINFO, install script and tests
+        run: |
+          set -Eeuo pipefail
+          bash -n PKGBUILD
+          bash -n synchub.install
+          bash -n 20-rclone.sh
+          bash -n tests/*.sh
+          shellcheck -S warning tests/*.sh 20-rclone.sh
+          useradd --create-home builder
+          chown -R builder:builder "$GITHUB_WORKSPACE"
+          su builder --shell /bin/bash --command "cd '$GITHUB_WORKSPACE' && bash tests/test-package-install.sh"
+          su builder --shell /bin/bash --command "cd '$GITHUB_WORKSPACE' && makepkg --nodeps --noconfirm"
+          pacman -S --noconfirm --needed fuse3
+          pacman -U --noconfirm "$GITHUB_WORKSPACE"/synchub-*.pkg.tar.*
+          test "$(stat -c '%a %U:%G' /etc/rclone/rclone.conf)" = "660 root:wheel"
+          test "$(stat -c '%a %U:%G' /etc/rclone/sync-idalia.conf)" = "644 root:wheel"
+          test "$(stat -c '%a %U:%G' /etc/rclone/sync-uploads-gracie.conf)" = "644 root:wheel"
+          grep -Eq '^[[:space:]]*user_allow_other[[:space:]]*$' /etc/fuse.conf
