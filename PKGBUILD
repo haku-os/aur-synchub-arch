@@ -1,7 +1,7 @@
 pkgname=synchub
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
-_commit='26762352d504a9214265b62ab38887d37d27d061'
+_commit='0daf95cf7b67766d0490836e6ebb573ebdc302b0'
 pkgdesc='Declarative synchronization suite with systemd units, Btrfs udev attach, and shared rclone mount'
 arch=('any')
 url='https://github.com/haku-os/aur-synchub'
@@ -32,7 +32,7 @@ source=(
   'rclone-gdrive-mount.service'
 )
 sha256sums=(
-  '3948c9fa962a39a443b9771baaca23f8109c01991a4f98dd42c46b27acd71e86'
+  'eef2f307d0cc89d7c1e387cfece8fb3547eb41ae671034cda2d2ea149fc361a4'
   '2cf76489c0fc203c36e34cdefd9b0b5d7968011f29e0f73a74ab72a11a6db30f'
   'dcc15b71ef34cc21f1d1bb094598c45c7ac7dfad45746a7fa2928a2d7bc0d122'
   '1da0aace37c1490e5101e81ef56c7adc023e9f63baf80fbeb0cfcb86c07afafd'
