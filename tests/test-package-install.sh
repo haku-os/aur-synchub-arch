@@ -159,6 +159,10 @@ main() {
     grep -Eq "^[[:space:]]*user_allow_other[[:space:]]*$" "$fc" || {
       echo "FAIL: post_install no dejó user_allow_other en fuse.conf" >&2; exit 1;
     }
+    sk="$test_root/case-a/etc/skel/.config/rclone/rclone.conf"
+    [[ -L "$sk" && "$(readlink "$sk")" == "/etc/rclone/rclone.conf" ]] || {
+      echo "FAIL: post_install no dejó symlink /etc/skel/.config/rclone/rclone.conf -> /etc/rclone/rclone.conf" >&2; exit 1;
+    }
 
     # Caso B: rclone.conf ya existe con contenido y fuse.conf tiene #user_allow_other comentado
     mkdir -p "$test_root/case-b/etc/rclone" "$test_root/case-b/usr/share/synchub"

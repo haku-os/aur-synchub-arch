@@ -26,9 +26,18 @@ _ensure_fuse_conf() {
   fi
 }
 
+_ensure_skel_rclone_link() {
+  local root="${SYNCHUB_INSTALL_ROOT:-}"
+  local skel_dir="${root}/etc/skel/.config/rclone"
+
+  install -d -m 0755 "$skel_dir"
+  ln -sfn /etc/rclone/rclone.conf "${skel_dir}/rclone.conf"
+}
+
 post_install() {
   _ensure_rclone_conf
   _ensure_fuse_conf
+  _ensure_skel_rclone_link
 }
 
 post_upgrade() {
