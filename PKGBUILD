@@ -1,13 +1,13 @@
 pkgname=synchub
-pkgver=0.1.0
-pkgrel=3
-_commit='2b91de6efccc903d9203eddf2327f74a3632fbc1'
+pkgver=0.2.0
+pkgrel=1
+_commit='201b126d6b0494ebd597de2f91135a230daaae9c'
 pkgdesc='Declarative synchronization suite with systemd units, Btrfs udev attach, and shared rclone mount'
 arch=('any')
 url='https://github.com/haku-os/aur-synchub'
 license=('MIT')
 options=('!debug')
-depends=('bash' 'rclone' 'rsync' 'acl' 'fuse3' 'systemd')
+depends=('bash' 'rclone' 'rsync' 'acl' 'fuse3' 'systemd' 'inotify-tools')
 optdepends=('btrfs-progs: snapshots CoW locales en ALMACEN_BTRFS')
 install='synchub.install'
 backup=(
@@ -15,6 +15,7 @@ backup=(
   'etc/synchub/targets.d/idalia.conf'
   'etc/synchub/targets.d/tries.conf'
   'etc/synchub/targets.d/uploads-gracie.conf'
+  'etc/synchub/targets.d/vaughan.conf'
   'etc/rclone/exclusiones-sync.txt'
   'etc/rclone/sync-idalia.conf'
   'etc/rclone/sync-uploads-gracie.conf'
@@ -31,7 +32,7 @@ source=(
   'rclone-gdrive-mount.service'
 )
 sha256sums=(
-  '12a15b3eba89c12e9958e12c33f5a1fedc4d4da975c8f6335c4e13d6ab1c6e05'
+  '29007c6b66dc66c258595a204cfd11bafefd7e1265d1393a366b23a43ed3d71e'
   '2cf76489c0fc203c36e34cdefd9b0b5d7968011f29e0f73a74ab72a11a6db30f'
   'dcc15b71ef34cc21f1d1bb094598c45c7ac7dfad45746a7fa2928a2d7bc0d122'
   '1da0aace37c1490e5101e81ef56c7adc023e9f63baf80fbeb0cfcb86c07afafd'
@@ -58,13 +59,13 @@ package() {
   install -Dm755 "${source_dir}/synchub" "${pkgdir}/usr/bin/synchub"
 
   local target
-  for target in boveda.conf idalia.conf tries.conf uploads-gracie.conf; do
+  for target in boveda.conf idalia.conf tries.conf uploads-gracie.conf vaughan.conf; do
     install -Dm644 "${source_dir}/targets.d/${target}" \
       "${pkgdir}/etc/synchub/targets.d/${target}"
   done
 
   local unit
-  for unit in synchub@.service synchub@.timer synchub-btrfs-attach.service; do
+  for unit in synchub@.service synchub@.timer synchub-watch@.service synchub-btrfs-attach.service; do
     install -Dm644 "${source_dir}/systemd/${unit}" \
       "${pkgdir}/usr/lib/systemd/system/${unit}"
   done
