@@ -76,16 +76,18 @@ main() {
     fail "/usr/bin/synchub todavía enlaza homes o /etc/skel en cmd_add"
   fi
   local target unit
-  for target in boveda.conf idalia.conf tries.conf uploads-gracie.conf; do
+  for target in boveda.conf idalia.conf tries.conf uploads-gracie.conf vaughan.conf; do
     assert_tar_entry "$tar_listing" "-rw-r--r--" "root/root" "etc/synchub/targets.d/$target"
   done
-  for unit in synchub@.service synchub@.timer synchub-btrfs-attach.service; do
+  for unit in synchub@.service synchub@.timer synchub-watch@.service synchub-btrfs-attach.service; do
     assert_tar_entry "$tar_listing" "-rw-r--r--" "root/root" "usr/lib/systemd/system/$unit"
     grep -Fxq "$EXPECTED_DOC" "$pkg_root/usr/lib/systemd/system/$unit" ||
       fail "$unit no apunta Documentation a haku-os/aur-synchub"
   done
   grep -Eq '^ExecStart=/usr/bin/synchub ' "$pkg_root/usr/lib/systemd/system/synchub@.service" ||
     fail "synchub@.service no llama /usr/bin/synchub"
+  grep -Eq '^ExecStart=/usr/bin/synchub watch %i$' "$pkg_root/usr/lib/systemd/system/synchub-watch@.service" ||
+    fail "synchub-watch@.service no llama /usr/bin/synchub watch %i"
   grep -Eq '^ExecStart=/usr/bin/synchub ' "$pkg_root/usr/lib/systemd/system/synchub-btrfs-attach.service" ||
     fail "synchub-btrfs-attach.service no llama /usr/bin/synchub"
   assert_tar_entry "$tar_listing" "-rw-r--r--" "root/root" "usr/lib/udev/rules.d/99-almacen-btrfs.rules"
