@@ -90,6 +90,10 @@ main() {
     fail "synchub-watch@.service no llama /usr/bin/synchub watch %i"
   grep -Eq '^ExecStart=/usr/bin/synchub ' "$pkg_root/usr/lib/systemd/system/synchub-btrfs-attach.service" ||
     fail "synchub-btrfs-attach.service no llama /usr/bin/synchub"
+  for unit in synchub@.service synchub-watch@.service synchub-btrfs-attach.service; do
+    grep -Fxq 'Environment=RCLONE_CONFIG=/etc/rclone/rclone.conf' "$pkg_root/usr/lib/systemd/system/$unit" ||
+      fail "$unit no fija Environment=RCLONE_CONFIG=/etc/rclone/rclone.conf"
+  done
   assert_tar_entry "$tar_listing" "-rw-r--r--" "root/root" "usr/lib/udev/rules.d/99-almacen-btrfs.rules"
   pass "synchub, targets.d, unidades y regla udev"
 
