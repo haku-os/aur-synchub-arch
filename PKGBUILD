@@ -1,10 +1,10 @@
 pkgname=synchub
 pkgver=0.2.2
-pkgrel=1
+pkgrel=2
 _commit='0daf95cf7b67766d0490836e6ebb573ebdc302b0'
 pkgdesc='Declarative synchronization suite with systemd units, Btrfs udev attach, and shared rclone mount'
 arch=('any')
-url='https://github.com/haku-os/aur-synchub'
+url='https://github.com/robert-flo/aur-synchub'
 license=('MIT')
 options=('!debug')
 depends=('bash' 'rclone' 'rsync' 'acl' 'fuse3' 'systemd' 'inotify-tools' 'python')
