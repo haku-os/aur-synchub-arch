@@ -116,8 +116,8 @@ main() {
   # Unidad de montaje de Google Drive
   local mount_unit="$pkg_root/usr/lib/systemd/system/rclone-gdrive-mount.service"
   assert_tar_entry "$tar_listing" "-rw-r--r--" "root/root" "usr/lib/systemd/system/rclone-gdrive-mount.service"
-  grep -Fxq "$EXPECTED_DOC" "$mount_unit" ||
-    fail "rclone-gdrive-mount.service no apunta Documentation a haku-os/aur-synchub"
+  grep -Fxq "Documentation=https://github.com/robert-flo/aur-synchub" "$mount_unit" ||
+    fail "rclone-gdrive-mount.service no apunta Documentation a robert-flo/aur-synchub"
   grep -Eq '^ExecStart=/usr/bin/rclone mount gdrive: /z-drive/cloud' "$mount_unit" ||
     fail "rclone-gdrive-mount.service no monta gdrive: en /z-drive/cloud"
   grep -q -- '--allow-other' "$mount_unit" ||
