@@ -1,6 +1,6 @@
 [Unit]
 Description=Montaje FUSE Multi-Usuario de Google Drive en /z-drive/cloud
-Documentation=https://github.com/haku-os/aur-synchub
+Documentation=https://github.com/robert-flo/aur-synchub
 After=network-online.target z-drive-perms.service
 Wants=network-online.target
 

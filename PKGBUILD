@@ -1,6 +1,6 @@
 pkgname=synchub
 pkgver=0.2.2
-pkgrel=2
+pkgrel=3
 _commit='0daf95cf7b67766d0490836e6ebb573ebdc302b0'
 pkgdesc='Declarative synchronization suite with systemd units, Btrfs udev attach, and shared rclone mount'
 arch=('any')
@@ -40,7 +40,7 @@ sha256sums=(
   '92894eb45cb68e46d93fc885d27a05cb0408ac603b7daae47ba650688fd218b0'
   '92894eb45cb68e46d93fc885d27a05cb0408ac603b7daae47ba650688fd218b0'
   '32fc2d972e8484a1fafe741f8fedc20a35bcdac375bd7c4942209ede99bfcfb6'
-  'f2e52059f07e12f93a7c1580289e05d9809512d703572f1cd8e03c5ad11bdf3c'
+  '1972139c86d826b6daec5a37842cec03c0cbf6b6251a6ad75ff9caa793038699'
 )
 
 prepare() {
