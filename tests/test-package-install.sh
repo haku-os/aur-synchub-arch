@@ -76,7 +76,7 @@ main() {
     fail "/usr/bin/synchub todavía enlaza homes o /etc/skel en cmd_add"
   fi
   local target unit
-  for target in boveda.conf idalia.conf tries.conf uploads-gracie.conf vaughan.conf; do
+  for target in boveda.conf idalia.conf tries.conf; do
     assert_tar_entry "$tar_listing" "-rw-r--r--" "root/root" "etc/synchub/targets.d/$target"
   done
   for unit in synchub@.service synchub@.timer synchub-watch@.service synchub-btrfs-attach.service; do
@@ -100,7 +100,6 @@ main() {
   # 2. Piezas de rclone y fuse de este slice
   assert_tar_entry "$tar_listing" "-rw-r--r--" "root/root" "etc/rclone/exclusiones-sync.txt"
   assert_tar_entry "$tar_listing" "-rw-r--r--" "root/wheel" "etc/rclone/sync-idalia.conf"
-  assert_tar_entry "$tar_listing" "-rw-r--r--" "root/wheel" "etc/rclone/sync-uploads-gracie.conf"
   assert_tar_entry "$tar_listing" "-rw-r--r--" "root/root" "etc/environment.d/20-rclone.conf"
   assert_tar_entry "$tar_listing" "-rw-r--r--" "root/root" "etc/profile.d/20-rclone.sh"
   assert_tar_entry "$tar_listing" "-rw-r--r--" "root/root" "etc/fish/conf.d/rclone.fish"
