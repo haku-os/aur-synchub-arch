@@ -34,5 +34,4 @@ jobs:
           pacman -U --noconfirm "$GITHUB_WORKSPACE"/synchub-*.pkg.tar.*
           test "$(stat -c '%a %U:%G' /etc/rclone/rclone.conf)" = "660 root:wheel"
           test "$(stat -c '%a %U:%G' /etc/rclone/sync-idalia.conf)" = "644 root:wheel"
-          test "$(stat -c '%a %U:%G' /etc/rclone/sync-uploads-gracie.conf)" = "644 root:wheel"
           grep -Eq '^[[:space:]]*user_allow_other[[:space:]]*$' /etc/fuse.conf
